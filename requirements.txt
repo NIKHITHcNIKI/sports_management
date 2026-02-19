@@ -1,0 +1,6 @@
+Flask
+pymysql
+qrcode
+Pillow
+openpyxl
+werkzeug

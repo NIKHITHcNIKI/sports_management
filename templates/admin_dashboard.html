@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <!-- ACTION BUTTONS -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a class="btn btn-success" href="/admin/add_item">
+            ➕ Add Item
+        </a>
+
+        <a class="btn btn-secondary" href="/admin/history">
+            📜 Borrow History
+        </a>
+
+        <a class="btn btn-warning" href="/admin/return_requests">
+            🔁 Pending Returns
+            <span class="badge bg-dark ms-1">{{ pending_returns }}</span>
+        </a>
+
+       <a class="btn btn-info text-white" href="/admin/generate_system_qr">
+    📱 Generate System QR
+</a>
+<a class="btn btn-danger" href="/admin/scrap_items">
+    🗑 Scrap Items
+</a>
+
+
+
+        <a class="btn btn-outline-primary" href="/admin/export">
+            ⬇ Export Excel
+        </a>
+
+        <a class="btn btn-danger ms-auto" href="/admin/logout">
+            🚪 Logout
+        </a>
+    </div>
+
+    <!-- STATS -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6>Total Items</h6>
+                <h3 class="text-primary">{{ total_items }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6>Total Students</h6>
+                <h3 class="text-success">{{ total_students }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6>Currently Borrowed</h6>
+                <h3 class="text-danger">{{ borrowed_now }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- ITEMS TABLE -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            Sports Items
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-bordered table-hover mb-0 text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Quantity</th>
+                        <th>QR Code</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for it in items %}
+                    <tr>
+                        <td>{{ it.id }}</td>
+                        <td>{{ it.item_name }}</td>
+                        <td>{{ it.quantity }}</td>
+                        <td>
+                            {% if it.qr_code %}
+                                <img src="/static/qr_codes/{{ it.qr_code }}"
+                                     width="70"
+                                     alt="QR Code">
+                            {% else %}
+                                <span class="text-muted">Not Generated</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="/admin/update_item/{{ it.id }}"
+                               class="btn btn-sm btn-primary">
+                               ✏ Edit
+                            </a>
+
+                            <a href="/admin/delete_item/{{ it.id }}"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Delete this item?')">
+                               🗑 Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-muted p-4">
+                            No items found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

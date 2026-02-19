@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Student Dashboard</h2>
+
+<h4 class="mt-4">Available Items</h4>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Item Name</th>
+      <th>Available Quantity</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.item_name }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>
+        {% if item.quantity > 0 %}
+        <form method="POST">
+          <input type="hidden" name="item_id" value="{{ item.id }}">
+          <button type="submit" class="btn btn-success btn-sm">
+            Borrow
+          </button>
+        </form>
+        {% else %}
+          <span class="text-danger">Out of stock</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<hr>
+
+<h4>Your Borrowed Items</h4>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in records %}
+    <tr>
+      <td>{{ r.item_name }}</td>
+      <td>{{ r.status }}</td>
+      <td>
+        {% if r.status == 'borrowed' %}
+          <a href="/student/request_return/{{ r.id }}"
+             class="btn btn-warning btn-sm">
+             Request Return
+          </a>
+        {% else %}
+          —
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+{% endblock %}

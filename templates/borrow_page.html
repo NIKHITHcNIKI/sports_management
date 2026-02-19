@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h3>Borrow Item: {{ item.item_name }}</h3><p>Available: {{ item.quantity }}</p>{% if item.quantity > 0 %}<a class="btn btn-success" href="/student/borrow_now/{{ item.id }}">Borrow Now</a>{% else %}<button class="btn btn-secondary" disabled>Not Available</button>{% endif %}{% endblock %}

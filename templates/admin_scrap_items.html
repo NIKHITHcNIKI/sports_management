@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>🗑 Scrap Items Management</h3>
+
+        <div>
+            <a href="/admin/add_scrap" class="btn btn-success">
+                ➕ Add Scrap Item
+            </a>
+            <a href="/admin/export_scrap" class="btn btn-primary ms-2">
+                ⬇ Download Excel
+            </a>
+            <a href="/admin" class="btn btn-secondary ms-2">
+                ⬅ Back
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            Scrap Items List
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-bordered table-hover mb-0 text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Quantity</th>
+                        <th>Reason</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for s in scraps %}
+                    <tr>
+                        <td>{{ s.id }}</td>
+                        <td>{{ s.item_name }}</td>
+                        <td>{{ s.quantity }}</td>
+                        <td>{{ s.reason }}</td>
+                        <td>{{ s.created_at }}</td>
+                        <td>
+                            <a href="/admin/edit_scrap/{{ s.id }}"
+                               class="btn btn-sm btn-warning">
+                                ✏ Edit
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-muted p-4">
+                            No scrap items found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
